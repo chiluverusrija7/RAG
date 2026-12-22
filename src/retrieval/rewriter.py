@@ -22,8 +22,9 @@ def needs_rewrite(question: str, history: list[dict]) -> bool:
     if not history:
         return False
     q = question.strip()
-    if len(q.split()) <= 7:
-        return True
+    # Only rewrite when the message actually contains a follow-up cue or pronoun.
+    # Avoids corrupting short standalone queries (e.g. "what is peo3?", "tell me about po5")
+    # with unrelated prior conversation history, and saves Groq TPM quota.
     return bool(FOLLOWUP_HINT_RE.search(q))
 
 

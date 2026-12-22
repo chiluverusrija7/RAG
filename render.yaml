@@ -18,7 +18,9 @@ services:
       - key: GROQ_REWRITE_MODEL
         value: openai/gpt-oss-20b
       - key: GROQ_FALLBACK_MODEL
-        value: llama-3.1-8b-instant
+        value: openai/gpt-oss-20b
+      - key: FINAL_TOP_K
+        value: "5"
       - key: GROQ_REASONING_EFFORT
         value: low
       - key: GROQ_TIMEOUT_SECONDS

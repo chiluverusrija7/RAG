@@ -55,7 +55,7 @@ class Settings:
         default_factory=lambda: os.getenv("GROQ_REWRITE_MODEL", "openai/gpt-oss-20b").strip()
     )
     groq_fallback_model: str = field(
-        default_factory=lambda: os.getenv("GROQ_FALLBACK_MODEL", "llama-3.1-8b-instant").strip()
+        default_factory=lambda: os.getenv("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b").strip()
     )
     groq_reasoning_effort: str = field(
         default_factory=lambda: os.getenv("GROQ_REASONING_EFFORT", "low").strip().lower()
