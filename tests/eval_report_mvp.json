@@ -1,0 +1,212 @@
+{
+  "health": {
+    "status": "ok",
+    "index_ready": true,
+    "retrieval_mode": "bm25",
+    "chunks_indexed": 121,
+    "pages_rendered": 28,
+    "groq_configured": false,
+    "groq_model": "openai/gpt-oss-120b",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_enabled": false,
+    "source_document": "KLH_Document.pdf",
+    "audit_passed": true
+  },
+  "official_10_hits": "10/10",
+  "oos_abstained": "4/4",
+  "invalid_key_handled": true,
+  "official_10": [
+    {
+      "id": 1,
+      "question": "What is the minimum attendance needed for course promotion and to write the semester-end exam?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        11,
+        12,
+        13,
+        27
+      ],
+      "expected_pdf_pages": [
+        11,
+        27
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. FAQs — *Printed p. 28 (PDF p. 27)*\nQ: What is the minimum attendance requirement for promotion?\nA: 85% attendance is required for course promotion and appeari"
+    },
+    {
+      "id": 2,
+      "question": "I have 78% attendance because of a medical emergency. Can I write the semester-end exam, what must I do, and will I get attendance marks?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        11,
+        27
+      ],
+      "expected_pdf_pages": [
+        11
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Attendance requirements leading to promotion — *Printed p. 12 (PDF p. 11)*\nMinimum Attendance: 85% attendance is required for course promotion and appearing f"
+    },
+    {
+      "id": 3,
+      "question": "In the College of Engineering, how are marks split between Semester-In and Semester-End evaluation, and what is needed to pass?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        11,
+        12,
+        13,
+        27
+      ],
+      "expected_pdf_pages": [
+        12,
+        13
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Assessment & Evaluation — *Printed p. 13 (PDF p. 12)*\n| College / School Name | Semester-In Evaluation (Weightage in percent) (A) | Sem End Examination (Weigh"
+    },
+    {
+      "id": 4,
+      "question": "Under absolute grading, what letter grade and grade point does 72% get? When can relative grading be used?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        15,
+        24
+      ],
+      "expected_pdf_pages": [
+        15
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Grading Process > (i) Absolute Grading — *Printed p. 16 (PDF p. 15)*\nAt the end of all evaluation components based on the performance of the student, each stu"
+    },
+    {
+      "id": 5,
+      "question": "What are the conditions for First Class with Distinction, and does taking a supplementary exam affect it?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        10,
+        12,
+        16,
+        17
+      ],
+      "expected_pdf_pages": [
+        10,
+        17
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Award of Class — *Printed p. 11 (PDF p. 10)*\nA student having cleared all the courses and met all the requirements for the award of degree with:\nPass class: C"
+    },
+    {
+      "id": 6,
+      "question": "Who is eligible for a betterment exam, and how does it affect an Honors degree?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        3,
+        4,
+        16,
+        24
+      ],
+      "expected_pdf_pages": [
+        16
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Betterment — *Printed p. 17 (PDF p. 16)*\nA student may reappear for the semester-end examination for betterment, only in the theory part of a course to improv"
+    },
+    {
+      "id": 7,
+      "question": "What is the maximum number of credits I can register for in a regular semester and in the summer term?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        5,
+        6,
+        23,
+        28
+      ],
+      "expected_pdf_pages": [
+        5,
+        6
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Registration Process > Summer Term Registration — *Printed p. 7 (PDF p. 6)*\nThe Summer Term is designed to help students catch up or get ahead. Here are the g"
+    },
+    {
+      "id": 8,
+      "question": "What is the difference between a Minor degree and a Double Major in additional credits required?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        3,
+        4,
+        18
+      ],
+      "expected_pdf_pages": [
+        4
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Academic Flexibilities > Program Add-ons — *Printed p. 5 (PDF p. 4)*\nSpecialization: Specialization degree can be awarded if student completes five profession"
+    },
+    {
+      "id": 9,
+      "question": "What are the penalties for copying from unauthorised material and for impersonation in an examination?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        20,
+        21
+      ],
+      "expected_pdf_pages": [
+        20,
+        21
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Malpractice penalty policy — *Printed pp. 21–22 (PDF pp. 20–21)*\nClause 3: Copying from any unauthorized material (e.g., paper, books, programmable calculator"
+    },
+    {
+      "id": 10,
+      "question": "Can I change my branch? Who is eligible, and from which semester does the change take effect?",
+      "mode": "bm25-extractive-fallback",
+      "abstained": false,
+      "cited_pdf_pages": [
+        5,
+        9,
+        10,
+        14,
+        22
+      ],
+      "expected_pdf_pages": [
+        9,
+        10
+      ],
+      "page_hit": true,
+      "answer_preview": "**Retrieved Directly from KLH_Document.pdf (BM25 Extractive Fallback — Not Groq-Generated):**\n\n### 1. Branch Transfer — *Printed pp. 10–11 (PDF pp. 9–10)*\nA student admitted to a particular Branch of the B.Tech. Program will normally continue studying in that "
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "What is the annual B.Tech tuition fee and hostel mess charge?",
+      "abstained": true,
+      "gate_reason": "topic_absent_from_regulations"
+    },
+    {
+      "question": "What is the campus Wi-Fi password for students?",
+      "abstained": true,
+      "gate_reason": "low_bm25_score(1.84<4.5)"
+    },
+    {
+      "question": "What is the highest placement package in 2025?",
+      "abstained": true,
+      "gate_reason": "topic_absent_from_regulations"
+    },
+    {
+      "question": "What is the library overdue book fine per day?",
+      "abstained": true,
+      "gate_reason": "topic_absent_from_regulations"
+    }
+  ]
+}
