@@ -334,7 +334,7 @@
     const history = conversation
       .filter(m => !m.isError)
       .slice(-8)
-      .map(m => ({ role: m.role, content: m.content }));
+      .map(m => ({ role: m.role, content: String(m.content || "").slice(0, 1500) }));
 
     const userEntry = { role: "user", content: q };
     conversation.push(userEntry);
@@ -350,7 +350,15 @@
       loader.remove();
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const err = { role: "assistant", content: data.detail || `Request failed (${res.status})`, isError: true };
+        let msg = `Request failed (${res.status})`;
+        if (typeof data.detail === "string") {
+          msg = data.detail;
+        } else if (Array.isArray(data.detail)) {
+          msg = data.detail.map(e => e?.msg || JSON.stringify(e)).join("; ");
+        } else if (data.detail) {
+          msg = JSON.stringify(data.detail);
+        }
+        const err = { role: "assistant", content: msg, isError: true };
         conversation.push(err);
         appendMessage(err);
       } else {
