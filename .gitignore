@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.pkl
+
+# Keep the lightweight prebuilt BM25 index for instant zero-PDF startup
+!data/bm25_index.pkl
+
+# Environment & Secrets (NEVER commit real API keys)
+.env
+.env.local
+.env.*.local
+
+# Generated Vector Store & Local Caches
+data/chroma_db/
+*.log
+
+# Restricted / Original Source PDFs & Full-Page Renders
+# Keep local unless explicit redistribution permission is granted.
+data/KLH_Document.pdf
+specs/Problem_Statement.pdf
+data/processed/page_images/
+data/processed/extracted_images/
+
+# Keep only the verified MVP evaluation summary
+tests/eval_report*.json
+!tests/eval_report_mvp.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
