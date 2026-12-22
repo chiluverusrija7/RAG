@@ -1,0 +1,433 @@
+{
+  "source_pdf": "E:\\RAG\\data\\KLH_Document.pdf",
+  "total_pdf_pages": 28,
+  "total_tables_extracted": 6,
+  "table_pdf_pages": [
+    1,
+    2,
+    4,
+    12,
+    15
+  ],
+  "tables": [
+    {
+      "table_id": "tbl_p01_1",
+      "pdf_page": 1,
+      "printed_page": 2,
+      "rows": 4,
+      "cols": 2,
+      "engine": "pdfplumber",
+      "headers": [
+        "PEO",
+        "PEO Description"
+      ],
+      "empty_cells": 0
+    },
+    {
+      "table_id": "tbl_p02_1",
+      "pdf_page": 2,
+      "printed_page": 3,
+      "rows": 14,
+      "cols": 2,
+      "engine": "pdfplumber",
+      "headers": [
+        "PO/PSO",
+        "PO/PSO Description"
+      ],
+      "empty_cells": 0
+    },
+    {
+      "table_id": "tbl_p04_img1",
+      "pdf_page": 4,
+      "printed_page": 5,
+      "rows": 4,
+      "cols": 6,
+      "engine": "vision_ocr_sidecar",
+      "headers": [
+        "Program Add-On / Major Flexibility",
+        "No Major Flexibility",
+        "Major Flexibility Honors",
+        "Major Flexibility Honors through Research",
+        "Major Flexibility Honors through Innovation",
+        "Major Flexibility Honors through Experiential Learning"
+      ],
+      "empty_cells": 0
+    },
+    {
+      "table_id": "tbl_p12_1",
+      "pdf_page": 12,
+      "printed_page": 13,
+      "rows": 1,
+      "cols": 5,
+      "engine": "pdfplumber",
+      "headers": [
+        "College / School Name",
+        "Semester-In Evaluation (Weightage in percent) (A)",
+        "Sem End Examination (Weightage in percent) (B)",
+        "Minimum requirement for pass percent — (A+B)",
+        "Minimum requirement for pass percent — B"
+      ],
+      "empty_cells": 0
+    },
+    {
+      "table_id": "tbl_p15_img1",
+      "pdf_page": 15,
+      "printed_page": 16,
+      "rows": 9,
+      "cols": 4,
+      "engine": "vision_ocr_sidecar",
+      "headers": [
+        "Performance",
+        "Letter Grade",
+        "Grade Point",
+        "Percentage of marks"
+      ],
+      "empty_cells": 0
+    },
+    {
+      "table_id": "tbl_p15_img2",
+      "pdf_page": 15,
+      "printed_page": 16,
+      "rows": 9,
+      "cols": 3,
+      "engine": "vision_ocr_sidecar",
+      "headers": [
+        "Letter Grade",
+        "Grade Point",
+        "Grade Calculation"
+      ],
+      "empty_cells": 0
+    }
+  ],
+  "symbols_detected_pdf_pages": {
+    "μ": [
+      15
+    ],
+    "σ": [
+      15
+    ],
+    "≥": [
+      15
+    ],
+    "≤": [],
+    "%": [
+      3,
+      10,
+      11,
+      12,
+      14,
+      15,
+      18,
+      21,
+      27
+    ]
+  },
+  "replacement_char_pdf_pages": [],
+  "low_text_pdf_pages": [],
+  "clause_3_continuity_check": {
+    "found": true,
+    "paired_with_penalty_1000": true,
+    "pages": "Printed pp. 21–22 (PDF pp. 20–21)"
+  },
+  "checks": {
+    "total_pages_28": true,
+    "all_page_offsets_plus_1": true,
+    "table_count_at_least_6": true,
+    "degree_matrix_p4_present": true,
+    "assessment_table_p12_present": true,
+    "grading_tables_p15_both_present": true,
+    "mu_sigma_preserved_p15": true,
+    "zero_replacement_chars": true,
+    "no_low_text_pages": true,
+    "clause_3_paired_with_penalty": true
+  },
+  "all_checks_passed": true,
+  "page_map": [
+    {
+      "pdf_page": 1,
+      "printed_page": 2,
+      "offset_ok": true,
+      "block_count": 3,
+      "table_count": 1,
+      "char_count": 589,
+      "image_path": "/api/pages/1"
+    },
+    {
+      "pdf_page": 2,
+      "printed_page": 3,
+      "offset_ok": true,
+      "block_count": 3,
+      "table_count": 1,
+      "char_count": 3252,
+      "image_path": "/api/pages/2"
+    },
+    {
+      "pdf_page": 3,
+      "printed_page": 4,
+      "offset_ok": true,
+      "block_count": 19,
+      "table_count": 0,
+      "char_count": 2684,
+      "image_path": "/api/pages/3"
+    },
+    {
+      "pdf_page": 4,
+      "printed_page": 5,
+      "offset_ok": true,
+      "block_count": 8,
+      "table_count": 1,
+      "char_count": 3500,
+      "image_path": "/api/pages/4"
+    },
+    {
+      "pdf_page": 5,
+      "printed_page": 6,
+      "offset_ok": true,
+      "block_count": 18,
+      "table_count": 0,
+      "char_count": 2789,
+      "image_path": "/api/pages/5"
+    },
+    {
+      "pdf_page": 6,
+      "printed_page": 7,
+      "offset_ok": true,
+      "block_count": 13,
+      "table_count": 0,
+      "char_count": 3709,
+      "image_path": "/api/pages/6"
+    },
+    {
+      "pdf_page": 7,
+      "printed_page": 8,
+      "offset_ok": true,
+      "block_count": 9,
+      "table_count": 0,
+      "char_count": 4593,
+      "image_path": "/api/pages/7"
+    },
+    {
+      "pdf_page": 8,
+      "printed_page": 9,
+      "offset_ok": true,
+      "block_count": 12,
+      "table_count": 0,
+      "char_count": 4093,
+      "image_path": "/api/pages/8"
+    },
+    {
+      "pdf_page": 9,
+      "printed_page": 10,
+      "offset_ok": true,
+      "block_count": 16,
+      "table_count": 0,
+      "char_count": 2862,
+      "image_path": "/api/pages/9"
+    },
+    {
+      "pdf_page": 10,
+      "printed_page": 11,
+      "offset_ok": true,
+      "block_count": 20,
+      "table_count": 0,
+      "char_count": 3822,
+      "image_path": "/api/pages/10"
+    },
+    {
+      "pdf_page": 11,
+      "printed_page": 12,
+      "offset_ok": true,
+      "block_count": 18,
+      "table_count": 0,
+      "char_count": 3552,
+      "image_path": "/api/pages/11"
+    },
+    {
+      "pdf_page": 12,
+      "printed_page": 13,
+      "offset_ok": true,
+      "block_count": 15,
+      "table_count": 1,
+      "char_count": 2477,
+      "image_path": "/api/pages/12"
+    },
+    {
+      "pdf_page": 13,
+      "printed_page": 14,
+      "offset_ok": true,
+      "block_count": 20,
+      "table_count": 0,
+      "char_count": 3353,
+      "image_path": "/api/pages/13"
+    },
+    {
+      "pdf_page": 14,
+      "printed_page": 15,
+      "offset_ok": true,
+      "block_count": 17,
+      "table_count": 0,
+      "char_count": 2779,
+      "image_path": "/api/pages/14"
+    },
+    {
+      "pdf_page": 15,
+      "printed_page": 16,
+      "offset_ok": true,
+      "block_count": 10,
+      "table_count": 2,
+      "char_count": 1721,
+      "image_path": "/api/pages/15"
+    },
+    {
+      "pdf_page": 16,
+      "printed_page": 17,
+      "offset_ok": true,
+      "block_count": 27,
+      "table_count": 0,
+      "char_count": 3309,
+      "image_path": "/api/pages/16"
+    },
+    {
+      "pdf_page": 17,
+      "printed_page": 18,
+      "offset_ok": true,
+      "block_count": 20,
+      "table_count": 0,
+      "char_count": 2956,
+      "image_path": "/api/pages/17"
+    },
+    {
+      "pdf_page": 18,
+      "printed_page": 19,
+      "offset_ok": true,
+      "block_count": 15,
+      "table_count": 0,
+      "char_count": 3234,
+      "image_path": "/api/pages/18"
+    },
+    {
+      "pdf_page": 19,
+      "printed_page": 20,
+      "offset_ok": true,
+      "block_count": 25,
+      "table_count": 0,
+      "char_count": 1613,
+      "image_path": "/api/pages/19"
+    },
+    {
+      "pdf_page": 20,
+      "printed_page": 21,
+      "offset_ok": true,
+      "block_count": 16,
+      "table_count": 0,
+      "char_count": 3840,
+      "image_path": "/api/pages/20"
+    },
+    {
+      "pdf_page": 21,
+      "printed_page": 22,
+      "offset_ok": true,
+      "block_count": 19,
+      "table_count": 0,
+      "char_count": 3273,
+      "image_path": "/api/pages/21"
+    },
+    {
+      "pdf_page": 22,
+      "printed_page": 23,
+      "offset_ok": true,
+      "block_count": 22,
+      "table_count": 0,
+      "char_count": 3907,
+      "image_path": "/api/pages/22"
+    },
+    {
+      "pdf_page": 23,
+      "printed_page": 24,
+      "offset_ok": true,
+      "block_count": 20,
+      "table_count": 0,
+      "char_count": 4047,
+      "image_path": "/api/pages/23"
+    },
+    {
+      "pdf_page": 24,
+      "printed_page": 25,
+      "offset_ok": true,
+      "block_count": 21,
+      "table_count": 0,
+      "char_count": 3967,
+      "image_path": "/api/pages/24"
+    },
+    {
+      "pdf_page": 25,
+      "printed_page": 26,
+      "offset_ok": true,
+      "block_count": 21,
+      "table_count": 0,
+      "char_count": 3929,
+      "image_path": "/api/pages/25"
+    },
+    {
+      "pdf_page": 26,
+      "printed_page": 27,
+      "offset_ok": true,
+      "block_count": 21,
+      "table_count": 0,
+      "char_count": 3692,
+      "image_path": "/api/pages/26"
+    },
+    {
+      "pdf_page": 27,
+      "printed_page": 28,
+      "offset_ok": true,
+      "block_count": 27,
+      "table_count": 0,
+      "char_count": 2839,
+      "image_path": "/api/pages/27"
+    },
+    {
+      "pdf_page": 28,
+      "printed_page": 29,
+      "offset_ok": true,
+      "block_count": 6,
+      "table_count": 0,
+      "char_count": 1494,
+      "image_path": "/api/pages/28"
+    }
+  ],
+  "known_source_inconsistencies": [
+    {
+      "topic": "Recommended semester credit load",
+      "details": "Registration Process states '22-24' (Printed p. 6 / PDF p. 5) vs FAQs stating '20 to 24 credits' (Printed p. 29 / PDF p. 28)."
+    },
+    {
+      "topic": "Semester duration",
+      "details": "Program Structure states 'approximately 20 weeks' (Printed p. 4 / PDF p. 3) vs Terminology stating '15+1 weeks ... normally 90 working days' (Printed p. 27 / PDF p. 26)."
+    },
+    {
+      "topic": "Summer term window",
+      "details": "Program Structure states 'May to June' (Printed p. 4 / PDF p. 3) vs Terminology stating 'May to July' (Printed p. 27 / PDF p. 26)."
+    },
+    {
+      "topic": "Attendance below 75%",
+      "details": "Attendance policy allows marginal cases slightly below 75% to be considered by VC-headed condonation board (Printed p. 12 / PDF p. 11) vs FAQs stating falling below 75% will detain the student (Printed p. 28 / PDF p. 27)."
+    },
+    {
+      "topic": "Semester-In re-evaluation authority",
+      "details": "Bullet 4 mentions 'course coordinator' while bullet 9 mentions 'Controller of Examinations' (both Printed p. 14 / PDF p. 13)."
+    },
+    {
+      "topic": "Acronym drift (MEES vs MEME)",
+      "details": "Multiple Entry and Exit System is abbreviated 'MEES' (Printed p. 10 / PDF p. 9) vs 'MEME' in Terminology (Printed p. 26 / PDF p. 25)."
+    },
+    {
+      "topic": "Re-registration & SIL definitions",
+      "details": "Re-registration covers grade improvement with Dean approval (Printed pp. 6, 17) vs detained courses in summer term (Terminology, Printed p. 27). SIL description differs between Printed p. 8 and Printed p. 27."
+    },
+    {
+      "topic": "Source typos & truncated sentence",
+      "details": "Minor typos preserved verbatim: 'Exanimation' (Printed p. 13), '2ndsemester' (Printed p. 11), 'physiological status' (Printed p. 21), and truncated FAQ sentence on Printed p. 29 ('In Similarly, a student may also register for credits lower than.')."
+    }
+  ]
+}
