@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: klh-academic-rules-assistant
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: uvicorn src.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.9
+      - key: RETRIEVAL_MODE
+        value: bm25
+      - key: ENABLE_RERANKER
+        value: "false"
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_REWRITE_MODEL
+        value: openai/gpt-oss-20b
+      - key: GROQ_FALLBACK_MODEL
+        value: llama-3.1-8b-instant
+      - key: GROQ_REASONING_EFFORT
+        value: low
+      - key: GROQ_TIMEOUT_SECONDS
+        value: "45"
+      - key: GROQ_MAX_RETRIES
+        value: "2"
+      - key: GROQ_API_KEY
+        sync: false
