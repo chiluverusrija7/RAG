@@ -1,0 +1,121 @@
+{
+  "_description": "Verbatim vision-OCR transcriptions for rasterized PNG tables and Greek glyph images embedded in KLH_Document.pdf (no query-specific answers).",
+  "image_tables": [
+    {
+      "pdf_page": 4,
+      "printed_page": 5,
+      "xref": 25,
+      "table_id": "tbl_p04_img1",
+      "image_file": "data/processed/extracted_images/p04_xref25.png",
+      "y0": 439.2,
+      "y1": 791.0,
+      "headers": [
+        "Program Add-On / Major Flexibility",
+        "No Major Flexibility",
+        "Major Flexibility Honors",
+        "Major Flexibility Honors through Research",
+        "Major Flexibility Honors through Innovation",
+        "Major Flexibility Honors through Experiential Learning"
+      ],
+      "rows": [
+        [
+          "No Program Add-On",
+          "B.Tech.",
+          "B.Tech. (Honors)",
+          "B.Tech. (Honors through Research)",
+          "B.Tech. (Honors through Innovation)",
+          "B.Tech. (Honors through Experiential Learning)"
+        ],
+        [
+          "Program Add-On Specialization",
+          "B.Tech. with Specialization",
+          "B.Tech. (Honors) with Specialization",
+          "B.Tech. (Honors through Research) with Specialization",
+          "B.Tech. (Honors through innovation) with Specialization",
+          "B.Tech. (Honors through Experiential Learning) with Specialization"
+        ],
+        [
+          "Program Add-On Minor",
+          "B.Tech. with Minor",
+          "B.Tech. (Honors) with Minor",
+          "B.Tech. (Honors through Research) with Minor",
+          "B.Tech. (Honors through Innovation) with Minor",
+          "B.Tech. (Honors through Experiential Learning) with Minor"
+        ],
+        [
+          "Program Add-on Double Major",
+          "B.Tech. with Second Major",
+          "B.Tech. (Honors) with Second Major",
+          "B.Tech. (Honors through Research) with Second Major",
+          "B.Tech. (Honors through innovation) with Second Major",
+          "B.Tech. (Honors through Experiential Learning) with Second Major"
+        ]
+      ]
+    },
+    {
+      "pdf_page": 15,
+      "printed_page": 16,
+      "xref": 101,
+      "table_id": "tbl_p15_img1",
+      "image_file": "data/processed/extracted_images/p15_xref101.png",
+      "y0": 162.8,
+      "y1": 386.3,
+      "headers": [
+        "Performance",
+        "Letter Grade",
+        "Grade Point",
+        "Percentage of marks"
+      ],
+      "rows": [
+        ["Outstanding", "O", "10", "90 - 100"],
+        ["Excellent", "A+", "9", "80 - 89"],
+        ["Very Good", "A", "8", "70 - 79"],
+        ["Good", "B+", "7", "60 - 69"],
+        ["Above Average", "B", "6", "50 - 59"],
+        ["Average", "C", "5", "46 - 49"],
+        ["Pass", "P", "4", "40 - 45"],
+        ["Fail", "F", "0", "0 - 39"],
+        ["Absent", "AB", "0", "Absent"]
+      ]
+    },
+    {
+      "pdf_page": 15,
+      "printed_page": 16,
+      "xref": 102,
+      "table_id": "tbl_p15_img2",
+      "image_file": "data/processed/extracted_images/p15_xref102.png",
+      "y0": 433.1,
+      "y1": 700.1,
+      "headers": [
+        "Letter Grade",
+        "Grade Point",
+        "Grade Calculation"
+      ],
+      "rows": [
+        ["O", "10", "total marks >= 90% and total marks >= mean + 1.50σ"],
+        ["A+", "9", "μ+0.50σ <= total marks < μ+1.50σ"],
+        ["A", "8", "μ <= total marks < μ+0.50σ"],
+        ["B+", "7", "μ-0.50σ <= total marks < μ"],
+        ["B", "6", "μ-1.00σ <= total marks < μ-0.50σ"],
+        ["C", "5", "μ-1.25σ <= total marks < μ-1.00σ"],
+        ["P", "4", "μ-1.50σ <= total marks < μ-1.25σ or ≥40"],
+        ["F", "0", "total marks <μ-1.50σ or total marks <=39"],
+        ["AB", "0", "Absent"]
+      ]
+    }
+  ],
+  "inline_glyph_repairs": [
+    {
+      "pdf_page": 15,
+      "match": "is the mean mark of the class",
+      "replacement": "μ is the mean mark of the class",
+      "reason": "Restores embedded raster glyph p15_xref103.png (μ)"
+    },
+    {
+      "pdf_page": 15,
+      "match": "is the standard deviation of the marks.",
+      "replacement": "σ is the standard deviation of the marks.",
+      "reason": "Restores embedded raster glyph p15_xref104.png (σ)"
+    }
+  ]
+}
