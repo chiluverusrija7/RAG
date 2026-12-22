@@ -1,0 +1,20 @@
+# Lightweight Production Stack (NO PyTorch required)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+
+# PDF Parsing & Image Rendering
+pymupdf>=1.24.10,<1.26
+pdfplumber>=0.11.4
+
+# Lightweight ONNX Embeddings (BAAI/bge-small-en-v1.5), ChromaDB & BM25
+fastembed>=0.3.6
+chromadb>=0.5.5
+rank-bm25>=0.2.2
+numpy>=1.26.4
+
+# LLM Generation & Testing
+groq>=0.11.0
+httpx>=0.27.0
+pytest>=8.3.0
