@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Rules Assistant — KL Deemed to be University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">KL</div>
+        <div class="brand-text">
+          <h1>Academic Rules Assistant</h1>
+          <p class="subtitle">Y25 B.Tech. AI &amp; DS Regulations &middot; KL Deemed to be University</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="statusPill" class="status-pill" title="Backend &amp; model status">
+          <span class="status-dot"></span>
+          <span id="statusText">Checking status&hellip;</span>
+        </span>
+        <button id="auditBtn" class="btn btn-ghost" type="button">Audit</button>
+        <button id="inspectorToggle" class="btn btn-ghost" type="button" aria-pressed="false">Evidence</button>
+        <button id="clearBtn" class="btn btn-primary" type="button">Reset</button>
+      </div>
+    </header>
+
+    <!-- Honest Status Banner (when Groq key is not configured yet) -->
+    <div id="configBanner" class="banner banner-warn hidden" role="status"></div>
+
+    <!-- Main Workspace (no unnecessary sidebar) -->
+    <div class="workspace">
+      <main class="main-column">
+        <div class="content-scroll" id="contentScroll">
+          <!-- Welcome Hero + Search + 10 Official Question Cards -->
+          <section class="hero" id="heroSection">
+            <div class="hero-pill">Source: KLH_Document.pdf &middot; Printed pp. 2–29 (PDF pp. 1–28)</div>
+            <h2 class="hero-title">Instant answers from official academic regulations</h2>
+            <p class="hero-lead">
+              Select any of the 10 official evaluation questions below, filter by keyword, or ask your own question. Every response is grounded in retrieved KLH passages with clickable PDF page references.
+            </p>
+
+            <div class="search-bar-wrap">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="filterInput"
+                type="search"
+                placeholder="Filter questions (attendance, grading, credits, branch)…"
+                aria-label="Filter the 10 official academic questions"
+              />
+              <button id="clearFilterBtn" class="clear-filter hidden" type="button" aria-label="Clear filter">&times;</button>
+            </div>
+          </section>
+
+          <section class="questions-section" id="questionsSection">
+            <div class="section-meta-row">
+              <span class="section-kicker">10 Official Test Questions</span>
+              <span id="questionCount" class="section-count">Showing 10 of 10</span>
+            </div>
+            <div id="questionsGrid" class="questions-grid"></div>
+            <div id="noFilterMatch" class="empty-filter hidden">
+              No official questions match your filter. You can still ask it directly below.
+            </div>
+          </section>
+
+          <!-- Answer Display Panel & Conversation History -->
+          <section id="conversationSection" class="conversation-section hidden" aria-live="polite">
+            <div class="section-meta-row">
+              <span class="section-kicker">Answer &amp; Source References</span>
+              <button id="showQuestionsBtn" class="link-btn" type="button">Back to 10 questions</button>
+            </div>
+            <div id="messagesList" class="messages-list"></div>
+          </section>
+        </div>
+
+        <!-- Custom Question / Follow-Up Composer -->
+        <footer class="composer-wrap">
+          <form id="chatForm" class="composer" novalidate>
+            <textarea
+              id="questionInput"
+              rows="1"
+              placeholder="Ask any regulation question or a follow-up…"
+              aria-label="Ask an academic regulation question"
+              maxlength="2000"
+            ></textarea>
+            <button id="sendBtn" class="send-btn" type="submit" aria-label="Ask question">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+          <p class="composer-hint">
+            Click any citation badge to preview the exact PDF page. Press <kbd>Enter</kbd> to submit &middot; <kbd>Shift</kbd>+<kbd>Enter</kbd> for newline.
+          </p>
+        </footer>
+      </main>
+
+      <!-- On-demand Source Evidence & PDF Preview Drawer -->
+      <aside id="evidenceDrawer" class="drawer" aria-label="Source Evidence and PDF Preview">
+        <div class="drawer-header">
+          <div class="drawer-tabs" role="tablist">
+            <button id="tabEvidence" class="drawer-tab active" role="tab" aria-selected="true" type="button">
+              PDF Evidence
+            </button>
+            <button id="tabInspector" class="drawer-tab" role="tab" aria-selected="false" type="button">
+              Retrieval Debug
+            </button>
+          </div>
+          <button id="closeDrawerBtn" class="icon-btn" type="button" aria-label="Close evidence panel">&times;</button>
+        </div>
+
+        <div id="evidencePanel" class="drawer-body" role="tabpanel">
+          <div id="evidenceEmpty" class="drawer-empty">
+            Click any PDF source badge under an answer to view the exact passage and scanned page preview.
+          </div>
+          <div id="evidenceContent" class="hidden">
+            <div class="evidence-meta">
+              <span id="evChunkType" class="meta-chip">prose</span>
+              <span id="evPageLabel" class="meta-page"></span>
+            </div>
+            <h3 id="evBreadcrumb" class="ev-title"></h3>
+
+            <div id="evQuoteBox" class="ev-quote hidden">
+              <div class="ev-label">Supporting Excerpt</div>
+              <blockquote id="evQuoteText"></blockquote>
+            </div>
+
+            <div class="ev-section">
+              <div class="ev-label">Retrieved Passage</div>
+              <div id="evFullText" class="ev-full-text"></div>
+            </div>
+
+            <div class="ev-section">
+              <div class="ev-page-controls">
+                <div class="ev-label">PDF Page Preview</div>
+                <div class="page-nav">
+                  <button id="prevPageBtn" class="btn-mini" type="button">&larr;</button>
+                  <span id="pageNavLabel" class="page-nav-label">PDF 1</span>
+                  <button id="nextPageBtn" class="btn-mini" type="button">&rarr;</button>
+                  <a id="openPageLink" class="btn-mini" href="#" target="_blank" rel="noopener">Open</a>
+                </div>
+              </div>
+              <div class="page-frame">
+                <img id="evPageImg" src="" alt="KLH regulations PDF page preview" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="inspectorPanel" class="drawer-body hidden" role="tabpanel">
+          <div id="inspectorEmpty" class="drawer-empty">
+            Select or ask a question to inspect BM25 retrieval ranks, scores, and execution mode.
+          </div>
+          <div id="inspectorContent" class="hidden"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Extraction Audit Modal -->
+  <dialog id="auditDialog" class="modal">
+    <div class="modal-header">
+      <h2>PDF Extraction &amp; Integrity Audit</h2>
+      <button id="closeAuditBtn" class="icon-btn" type="button" aria-label="Close audit">&times;</button>
+    </div>
+    <div id="auditBody" class="modal-body">
+      <p>Loading audit report&hellip;</p>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
